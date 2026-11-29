@@ -8,7 +8,6 @@
   --amber: #c27f1f;
   --amber-soft: #f1dcb4;
   --line: #e2d7c1;
-  --off: #d8cfbd;
   --err: #a8352a;
   --radius: 14px;
   --serif: 'Fraunces', Georgia, serif;
@@ -25,7 +24,6 @@
     --amber: #e3a646;
     --amber-soft: #3a2f1c;
     --line: #2d3830;
-    --off: #3a463e;
     --err: #ef8a7d;
   }
 }
@@ -88,6 +86,8 @@ section { padding: 44px 0 0; }
 .facts dt { font-weight: 600; }
 .facts dd { margin: 0; color: var(--muted); }
 #sted p { margin: 0 0 4px; }
+.gaver { margin: 0; padding-left: 1.2em; }
+.gaver li { margin-bottom: 4px; }
 
 /* RSVP */
 .notice { border-radius: 10px; padding: 12px 14px; margin-bottom: 16px; }
@@ -105,12 +105,3 @@ section { padding: 44px 0 0; }
 #rsvp.yes .if-yes { display: grid; gap: 18px; }
 .field { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; font-weight: 500; }
 .field select { font: 500 1rem var(--sans); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; min-width: 80px; }
-#toast-felt { display: grid; gap: 10px; }
-input.indslag-tekst { display: none; font: 400 1rem var(--sans); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px; }
-#rsvp.speech input.indslag-tekst { display: block; }
-
-/* Til/fra-switch (HIG) */
-.switch input { appearance: none; width: 51px; height: 31px; border-radius: 999px; background: var(--off); position: relative; cursor: pointer; transition: background .2s; flex: none; margin: 0; }
-.switch input::after { content: ''; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: transform .2s; }
-.switch input:checked { background: var(--amber); }
-.switch input:checked::after { transform: translateX(20px); }

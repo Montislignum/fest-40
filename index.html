@@ -16,7 +16,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%BA%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
   <header class="hero">
@@ -46,6 +46,11 @@
       <dl class="facts" id="facts"></dl>
     </section>
 
+    <section id="gaver" hidden>
+      <h2>Gaveidéer</h2>
+      <ul class="gaver" id="gaveliste"></ul>
+    </section>
+
     <section id="svar" hidden>
       <h2 id="spoerg">Kommer du?</h2>
       <div id="fejl" class="notice err" hidden></div>
@@ -60,10 +65,6 @@
           <label class="field" id="antal-felt">Antal
             <select name="antal" id="antal"></select>
           </label>
-          <div id="toast-felt">
-            <label class="field switch"><span>Tale eller indslag</span><input type="checkbox" name="indslag" role="switch"></label>
-            <input class="field indslag-tekst" name="indslagTekst" maxlength="200" id="indslag-tekst">
-          </div>
         </div>
 
         <button class="btn" type="submit">Send</button>
@@ -72,7 +73,7 @@
     </section>
   </main>
 
-  <script src="config.js?v=4"></script>
-  <script src="app.js?v=4"></script>
+  <script src="config.js?v=5"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>

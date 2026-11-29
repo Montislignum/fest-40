@@ -5,11 +5,10 @@
  *   Du udfylder Navn, Max og evt. Baby (alt andet end tom/nej = må tage den lille med).
  *   Menuen "Fest" laver koder, links og Messenger-tekster.
  * Fane "Info": A1 = adresse, A2 = ekstra info om stedet (parkering, ring på osv.),
- *   A3 = Spotify Jam-link (indsættes på festdagen → Musik-knap på siden; slet det bagefter).
+ *   A3 = Spotify Jam-link (indsættes på festdagen → Musik-knap på siden; slet det bagefter),
+ *   A4 = tekst under "Taler og indslag" (tom = "kommer senest i marts").
  *   Vises kun for gæster med et gyldigt link – aldrig i det offentlige repo.
- *
- * Taler og indslag kommer ALDRIG herind – de går direkte til toastmasterens eget ark
- * (se Toastmaster.gs).
+ * Fane "Gaver": én gaveidé pr. linje i kolonne A fra række 2. Tom = afsnittet skjules.
  */
 
 const SITE_URL = 'https://montislignum.github.io/fest-40/'; // ret, hvis repoet hedder noget andet
@@ -59,6 +58,9 @@ function opsaet() {
   const info = ss.getSheetByName('Info') || ss.insertSheet('Info');
   if (!info.getRange('A1').getValue()) {
     info.getRange('A1:A2').setValues([['Skriv adressen her'], ['Parkering på vejen. Gå om bag huset til haven.']]);
+  }
+  if (!ss.getSheetByName('Gaver')) {
+    ss.insertSheet('Gaver').getRange('A1').setValue('Gaveidé').setFontWeight('bold');
   }
   overblik_(ss);
 }
@@ -147,7 +149,12 @@ function doGet(e) {
     kost: r[C.Kost],
     besked: r[C.Besked],
   } : null;
-  const info = SpreadsheetApp.getActive().getSheetByName('Info');
+  const ss = SpreadsheetApp.getActive();
+  const info = ss.getSheetByName('Info');
+  const gaveark = ss.getSheetByName('Gaver');
+  const gaver = gaveark && gaveark.getLastRow() > 1
+    ? gaveark.getRange(2, 1, gaveark.getLastRow() - 1, 1).getDisplayValues().map((x) => x[0].trim()).filter(Boolean).slice(0, 50)
+    : [];
   return json_({
     ok: true,
     guest: { navn: r[C.Navn], max: Number(r[C.Max] || 1), baby: baby_(r), svar },
@@ -155,7 +162,9 @@ function doGet(e) {
       adresse: info.getRange('A1').getValue(),
       stedinfo: info.getRange('A2').getValue(),
       musik: String(info.getRange('A3').getValue()).trim(),
+      toast: String(info.getRange('A4').getValue()).trim(),
     } : null,
+    gaver,
   });
 }
 

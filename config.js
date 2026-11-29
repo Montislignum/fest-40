@@ -8,9 +8,6 @@ window.FEST = {
 
   // Web-app-URL fra Google Apps Script (se README). Tom = demotilstand.
   api: 'https://script.google.com/macros/s/AKfycbypMrwlEOS7-zfG043eoBtyqhN8BMQG50Ad5TskiNEC4cKbyXcFsh2arrTunvDOltfr/exec',
-  // Toastmasterens egen webapp (Toastmaster.gs). Tom = feltet om taler/indslag skjules.
-  toastApi: '',
-  toastmaster: 'toastmasteren',   // fx 'Peter (toastmaster)'
 
   program: [
     { tid: '16.00', tekst: 'Kaffe og kage i haven' },
@@ -21,7 +18,9 @@ window.FEST = {
 
   praktisk: [
     // baby: vises i stedet for tekst til gæster med noget i kolonnen Baby
+    // felt: teksten kan overskrives fra arket (toast = Info!A4)
     { titel: 'Kun voksne', tekst: 'Børnene bliver hjemme.', baby: 'Men tag bare den lille med, hvis I ikke kan finde pasning.' },
     { titel: 'Påklædning', tekst: 'Havefest – tag noget varmt med til aftenen.' },
+    { titel: 'Taler og indslag', tekst: 'Meldes til toastmasteren. Navn og kontakt kommer her senest i marts.', felt: 'toast' },
   ],
 };
