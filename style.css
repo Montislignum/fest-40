@@ -86,8 +86,15 @@ section { padding: 44px 0 0; }
 .facts dt { font-weight: 600; }
 .facts dd { margin: 0; color: var(--muted); }
 #sted p { margin: 0 0 4px; }
-.gaver { margin: 0; padding-left: 1.2em; }
+.gaver { margin: 12px 0 0; padding-left: 1.2em; }
 .gaver li { margin-bottom: 4px; }
+
+/* Disclosure (HIG): overskrift med chevron, der drejer, når den er åben */
+.disclosure { margin-top: 44px; border-top: 1px solid var(--line); padding-top: 16px; }
+.disclosure summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font: 600 1.25rem var(--serif); }
+.disclosure summary::-webkit-details-marker { display: none; }
+.disclosure summary::after { content: '›'; font: 400 1.6rem var(--sans); color: var(--muted); transition: transform .2s; }
+.disclosure[open] summary::after { transform: rotate(90deg); }
 
 /* RSVP */
 .notice { border-radius: 10px; padding: 12px 14px; margin-bottom: 16px; }

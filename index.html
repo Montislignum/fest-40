@@ -16,7 +16,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%BA%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
   <header class="hero">
@@ -46,11 +46,6 @@
       <dl class="facts" id="facts"></dl>
     </section>
 
-    <section id="gaver" hidden>
-      <h2>Gaveidéer</h2>
-      <ul class="gaver" id="gaveliste"></ul>
-    </section>
-
     <section id="svar" hidden>
       <h2 id="spoerg">Kommer du?</h2>
       <div id="fejl" class="notice err" hidden></div>
@@ -71,9 +66,15 @@
         <p class="muted small" id="frist"></p>
       </form>
     </section>
+
+    <!-- Sammenklappet, så en lang liste ikke fylder siden -->
+    <details id="gaver" class="disclosure" hidden>
+      <summary>Gaveidéer</summary>
+      <ul class="gaver" id="gaveliste"></ul>
+    </details>
   </main>
 
-  <script src="config.js?v=5"></script>
-  <script src="app.js?v=5"></script>
+  <script src="config.js?v=6"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>
