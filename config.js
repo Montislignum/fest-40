@@ -21,6 +21,7 @@ window.FEST = {
     // felt: teksten kan overskrives fra arket (toast = Info!A4)
     { titel: 'Kun voksne', tekst: 'Børnene bliver hjemme.', baby: 'Men tag bare den lille med, hvis I ikke kan finde pasning.' },
     { titel: 'Påklædning', tekst: 'Havefest – tag noget varmt med til aftenen.' },
+    { titel: 'Kosthensyn', tekst: 'Har du allergier eller andre hensyn til maden, så giv Jonas besked.' },
     { titel: 'Taler og indslag', tekst: 'Meldes til toastmasteren. Navn og kontakt kommer her senest i marts.', felt: 'toast' },
   ],
 };
