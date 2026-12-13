@@ -43,7 +43,7 @@
       if (method === 'POST') { try { localStorage.setItem('fest40-demo', JSON.stringify(body)); } catch {} return { ok: true }; }
       return {
         ok: true,
-        guest: { navn: 'Mette og Lars', max: 2, baby: params.has('baby'), svar: gemt },
+        guest: params.has('ledsager') ? { navn: 'Peter', max: 1, ledsager: true, svar: gemt } : { navn: 'Mette og Lars', max: 2, baby: params.has('baby'), svar: gemt },
         info: { adresse: 'Havevej 1', stedinfo: '', musik: params.get('musik') || '', toast: params.get('toast') || '' },
         gaver: params.has('gaver') ? ['Hjemmebryg-udstyr', 'En god flaske rom'] : [],
       };
@@ -79,8 +79,10 @@
 
   function fill(guest) {
     $('#spoerg').textContent = `Kommer ${guest.max > 1 ? 'I' : 'du'}, ${guest.navn}?`;
-    $('#antal').innerHTML = Array.from({ length: guest.max }, (_, i) => `<option value="${i + 1}">${i + 1}</option>`).join('');
-    $('#antal-felt').hidden = guest.max < 2;
+    // Ledsager giver én ekstra plads ud over de navngivne
+    const pladser = guest.max + (guest.ledsager ? 1 : 0);
+    $('#antal').innerHTML = Array.from({ length: pladser }, (_, i) => `<option value="${i + 1}">${i + 1}</option>`).join('');
+    $('#antal-felt').hidden = pladser < 2;
     const s = guest.svar;
     if (s) {
       form.querySelector(`input[name=kommer][value="${s.kommer}"]`).checked = true;

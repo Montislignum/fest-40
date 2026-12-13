@@ -1,8 +1,9 @@
 /**
  * Backend for Jonas 40 – lægges i et Google Sheet via Udvidelser → Apps Script.
  *
- * Fane "Gæster": Kode | Navn | Max | Svar | Antal | Kost | Besked | Opdateret | Link | Invitation | Baby
- *   Du udfylder Navn, Max og evt. Baby (alt andet end tom/nej = må tage den lille med).
+ * Fane "Gæster": Kode | Navn | Max | Svar | Antal | Kost | Besked | Opdateret | Link | Invitation | Baby | Ledsager
+ *   Du udfylder Navn, Max og evt. Baby/Ledsager (alt andet end tom/nej = ja).
+ *   Max = antal navngivne personer. Ledsager giver én ekstra plads ("tag gerne en ledsager med").
  *   Menuen "Fest" laver koder, links og Messenger-tekster.
  * Fane "Info": A1 = adresse, A2 = ekstra info om stedet (parkering, ring på osv.),
  *   A3 = Spotify Jam-link (indsættes på festdagen → Musik-knap på siden; slet det bagefter),
@@ -12,31 +13,37 @@
  */
 
 const SITE_URL = 'https://montislignum.github.io/fest-40/'; // ret, hvis repoet hedder noget andet
-// Baby står sidst, så kolonnerne i et eksisterende ark ikke flytter sig
-const COLS = ['Kode', 'Navn', 'Max', 'Svar', 'Antal', 'Kost', 'Besked', 'Opdateret', 'Link', 'Invitation', 'Baby'];
+// Nye kolonner tilføjes sidst, så kolonnerne i et eksisterende ark ikke flytter sig
+const COLS = ['Kode', 'Navn', 'Max', 'Svar', 'Antal', 'Kost', 'Besked', 'Opdateret', 'Link', 'Invitation', 'Baby', 'Ledsager'];
 const C = Object.fromEntries(COLS.map((n, i) => [n, i]));
 
-// {navn} = hele Navn, {link} = personligt link, {boern} = BOERN eller BOERN_BABY.
+// {navn} = hele Navn, {link} = personligt link, {boern} = BOERN eller BOERN_BABY,
+// {ledsager} = LEDSAGER eller tom.
 // {du}/{dit} bliver til I/jeres, når Max er over 1.
 const INVITATION =
   'Hej {navn}! 🍺🐖\n' +
   'Jeg fylder 40 og holder havefest lørdag 12. juni 2027 – med hjemmebrygget øl, helstegt pattegris, drinks og hygge. ' +
-  '{boern}\n' +
+  '{boern}{ledsager}\n' +
   'Alt om festen og svar her ({dit} personlige link):\n{link}\n' +
   'Håber {du} kommer! /Jonas';
 const BOERN = 'Det er en fest for voksne, så børnene bliver hjemme.';
 const BOERN_BABY = 'Det er en fest for voksne – men tag bare den lille med, hvis I ikke kan finde pasning.';
+const LEDSAGER = ' Tag gerne en ledsager med.';
 
-function baby_(r) {
-  const v = r[C.Baby];
+// Ja-felt: afkrydsning eller tekst (alt andet end tom/nej)
+function ja_(r, kolonne) {
+  const v = r[C[kolonne]];
   return v === true || (typeof v === 'string' && v.trim() !== '' && v.trim().toLowerCase() !== 'nej');
 }
+const baby_ = (r) => ja_(r, 'Baby');
+const ledsager_ = (r) => ja_(r, 'Ledsager');
 
-function invitation_(navn, max, link, baby) {
+function invitation_(navn, max, link, baby, ledsager) {
   const flere = max > 1;
   return INVITATION
     .replaceAll('{navn}', String(navn).trim())
     .replaceAll('{boern}', baby ? BOERN_BABY : BOERN)
+    .replaceAll('{ledsager}', ledsager ? LEDSAGER : '')
     .replaceAll('{du}', flere ? 'I' : 'du')
     .replaceAll('{dit}', flere ? 'jeres' : 'dit')
     .replaceAll('{link}', link);
@@ -70,19 +77,22 @@ function overblik_(ss) {
   const o = ss.getSheetByName('Overblik') || ss.insertSheet('Overblik', 0);
   const col = (navn) => String.fromCharCode(65 + C[navn]);
   const r = (navn) => `'Gæster'!${col(navn)}2:${col(navn)}`;
-  const [navn, max, svar, antal] = [r('Navn'), r('Max'), r('Svar'), r('Antal')];
+  const [navn, max, svar, antal, led] = [r('Navn'), r('Max'), r('Svar'), r('Antal'), r('Ledsager')];
   o.clear();
   o.getRange('A1:C1').setValues([['', 'Invitationer', 'Personer']]);
   o.getRange('A2:A5').setValues([['Inviteret'], ['Kommer'], ['Kan ikke'], ['Mangler svar']]);
   // Formlerne har bevidst INGEN skilletegn (komma/semikolon), så de virker i et dansk ark.
   // SUMPRODUCT med ét argument erstatter COUNTIF/SUMIF.
   const er = (v) => `(${svar}="${v}")`;
+  // 1 når Ledsager er afkrydset eller udfyldt (ikke "nej"), ellers 0. Pladser = Max + ledsager.
+  const ledsager = `((${led}<>"")*(${led}<>FALSE)*(LOWER(${led})<>"nej"))`;
+  const pladser = `(${max}+${ledsager})`;
   o.getRange('B2:C5').setFormulas([
-    [`=COUNTA(${navn})`, `=SUM(${max})`],
+    [`=COUNTA(${navn})`, `=SUM(${max})+SUMPRODUCT(${ledsager})`],
     [`=SUMPRODUCT(${er('ja')}*1)`, `=SUMPRODUCT(${er('ja')}*${antal})`],
     // Personer: "Kan ikke" tæller også ubrugte pladser hos dem, der kommer færre end Max – så kolonnen går op
     [`=SUMPRODUCT(${er('nej')}*1)`, '=C2-C3-C5'],
-    ['=B2-B3-B4', `=C2-SUMPRODUCT((${er('ja')}+${er('nej')})*${max})`],
+    ['=B2-B3-B4', `=C2-SUMPRODUCT((${er('ja')}+${er('nej')})*${pladser})`],
   ]);
   o.getRange('A1:C1').setFontWeight('bold');
   o.getRange('A2:A5').setFontWeight('bold');
@@ -113,7 +123,7 @@ function lavKoder() {
     }
     if (!r[C.Max]) { sh.getRange(i + 1, C.Max + 1).setValue(1); r[C.Max] = 1; }
     const link = SITE_URL + '?g=' + r[C.Kode];
-    sh.getRange(i + 1, C.Link + 1, 1, 2).setValues([[link, invitation_(r[C.Navn], Number(r[C.Max]), link, baby_(r))]]);
+    sh.getRange(i + 1, C.Link + 1, 1, 2).setValues([[link, invitation_(r[C.Navn], Number(r[C.Max]), link, baby_(r), ledsager_(r))]]);
   }
 }
 
@@ -157,7 +167,7 @@ function doGet(e) {
     : [];
   return json_({
     ok: true,
-    guest: { navn: r[C.Navn], max: Number(r[C.Max] || 1), baby: baby_(r), svar },
+    guest: { navn: r[C.Navn], max: Number(r[C.Max] || 1), baby: baby_(r), ledsager: ledsager_(r), svar },
     info: info ? {
       adresse: info.getRange('A1').getValue(),
       stedinfo: info.getRange('A2').getValue(),
@@ -176,7 +186,7 @@ function doPost(e) {
   try {
     const hit = find_(String(b.g || ''));
     if (!hit) return json_({ ok: false, error: 'ukendt kode' });
-    const max = Number(hit.r[C.Max] || 1);
+    const max = Number(hit.r[C.Max] || 1) + (ledsager_(hit.r) ? 1 : 0);
     const kommer = b.kommer === 'ja' ? 'ja' : 'nej';
     const antal = kommer === 'ja' ? Math.min(max, Math.max(1, Math.floor(Number(b.antal) || 1))) : 0;
     // Forreste ' forhindrer at gæstetekst tolkes som formel i arket

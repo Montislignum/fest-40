@@ -26,7 +26,7 @@ Privat projekt (Montislignum, ikke firma). Statisk side på GitHub Pages med et 
 6. **Implementer → Ny implementering → Webapp**. Udfør som: *mig*, adgang: *alle*. Sæt URL'en i `config.js` → `api`.
 7. **Fest → Lav koder, links og invitationer**. Kolonnen **Invitation** indeholder nu en færdig Messenger-besked med det personlige link. Kopiér cellen og send den.
    Teksten rettes i `INVITATION` øverst i `Code.gs`. Kør menuen igen bagefter – koderne bevares.
-8. Kolonnen **Baby** (fx "x") giver pasningsundtagelse i invitation og på siden.
+8. Kolonnen **Baby** (fx "x") giver pasningsundtagelse i invitation og på siden. Kolonnen **Ledsager** (fx "x") giver én ekstra plads ud over Max og "Tag gerne en ledsager med." i invitationen.
 9. **Gaveidéer** skrives i fanen **Gaver**, og **toastmasterens navn/kontakt** skrives i **Info!A4**. Begge vises med det samme.
 10. **På festdagen:** start en Spotify Jam, slå "Lad andre ændre, hvad der afspilles" fra, og indsæt Jam-linket i **Info!A3**. Topknappen på alles side bliver til **Musik**. Slet linket bagefter.
 
