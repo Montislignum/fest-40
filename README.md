@@ -34,6 +34,7 @@ Privat projekt (Montislignum, ikke firma). Statisk side på GitHub Pages med et 
 Hæv `?v=` på style.css, config.js og app.js i `index.html` ved hver ændring. Ellers kan gæster få gammel JS sammen med ny HTML (Pages cacher i 10 min).
 
 ## Ændringer i Apps Script
+**Den aktive implementering hedder "test"** – det er den, siden bruger (URL'en i `config.js` → `api`, slutter på `…OltFr/exec`). Opdatér altid den; lav aldrig en ny implementering.
 Kopiér fra den lokale fil, ikke fra GitHub-linket (det kan vise en gammel version i 5 min).
 **Implementer → Administrer implementeringer → rediger → Ny version**. Så beholder du samme URL.
 

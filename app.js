@@ -103,8 +103,10 @@
       // Tekst om indslag (Info!A4) og gaveidéer (fanen Gaver) skrives i arket
       facts(!!r.guest.baby, { toast: r.info?.toast });
       const gaver = (r.gaver || []).filter(Boolean);
+      // Vises altid for inviterede – tom liste betyder bare, at ønskerne ikke er skrevet endnu
       $('#gaveliste').innerHTML = gaver.map((g) => `<li>${esc(g)}</li>`).join('');
-      $('#gaver').hidden = !gaver.length;
+      $('#gaveliste').hidden = !gaver.length;
+      $('#gaver').hidden = false;
       if (r.info?.adresse) {
         $('#adresse').textContent = r.info.adresse;
         $('#stedinfo').textContent = r.info.stedinfo || '';

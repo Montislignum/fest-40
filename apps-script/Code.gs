@@ -9,7 +9,7 @@
  *   A3 = Spotify Jam-link (indsættes på festdagen → Musik-knap på siden; slet det bagefter),
  *   A4 = tekst under "Taler og indslag" (tom = "kommer senest i marts").
  *   Vises kun for gæster med et gyldigt link – aldrig i det offentlige repo.
- * Fane "Gaver": én gaveidé pr. linje i kolonne A fra række 2. Tom = afsnittet skjules.
+ * Fane "Gaver": én gaveidé pr. linje i kolonne A fra række 2. Tom = kun "opdateres løbende".
  */
 
 const SITE_URL = 'https://montislignum.github.io/fest-40/'; // ret, hvis repoet hedder noget andet
