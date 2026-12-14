@@ -30,9 +30,10 @@ const BOERN = 'Det er en fest for voksne, så børnene bliver hjemme.';
 const BOERN_BABY = 'Det er en fest for voksne – men tag bare den lille med, hvis I ikke kan finde pasning.';
 const LEDSAGER = ' Tag gerne en ledsager med.';
 
-// Ja-felt: afkrydsning eller tekst (alt andet end tom/nej)
+// Ja-felt: afkrydsning, tal over 0 eller tekst (alt andet end tom/nej)
 function ja_(r, kolonne) {
   const v = r[C[kolonne]];
+  if (typeof v === 'number') return v > 0;
   return v === true || (typeof v === 'string' && v.trim() !== '' && v.trim().toLowerCase() !== 'nej');
 }
 const baby_ = (r) => ja_(r, 'Baby');
