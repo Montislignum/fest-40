@@ -78,9 +78,10 @@ main { max-width: 640px; margin: 0 auto; padding: 0 16px 64px; }
 section { padding: 44px 0 0; }
 
 .timeline { list-style: none; padding: 0; margin: 0; border-left: 2px solid var(--amber-soft); }
-.timeline li { position: relative; padding: 0 0 18px 24px; }
+/* Grid: ombrudt tekst bliver stående under teksten, ikke under klokkeslættet */
+.timeline li { position: relative; padding: 0 0 18px 24px; display: grid; grid-template-columns: 3.4em 1fr; column-gap: 8px; }
 .timeline li::before { content: ''; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--amber); }
-.timeline b { font-family: var(--serif); margin-right: 10px; }
+.timeline b { font-family: var(--serif); }
 
 .facts { display: grid; gap: 12px; margin: 0; }
 .facts dt { font-weight: 600; }
@@ -91,7 +92,7 @@ section { padding: 44px 0 0; }
 
 /* Disclosure (HIG): overskrift med chevron, der drejer, når den er åben */
 .disclosure { margin-top: 44px; border-top: 1px solid var(--line); padding-top: 16px; }
-.disclosure summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font: 600 1.25rem var(--serif); }
+.disclosure summary { list-style: none; cursor: pointer; min-height: 44px; display: flex; justify-content: space-between; align-items: center; font: 600 1.25rem var(--serif); }
 .disclosure summary::-webkit-details-marker { display: none; }
 .disclosure summary::after { content: '›'; font: 400 1.6rem var(--sans); color: var(--muted); transition: transform .2s; }
 .disclosure[open] summary::after { transform: rotate(90deg); }

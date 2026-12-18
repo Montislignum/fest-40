@@ -57,7 +57,8 @@
 
   // Knappen er feedback: "Gemt" når formularen svarer til det gemte, ellers "Send"
   function gemt(ja) {
-    btn.disabled = ja;
+    // Ingen valg endnu = intet at sende, så knappen er inaktiv
+    btn.disabled = ja || !form.kommer.value;
     btn.textContent = ja ? 'Gemt' : 'Send';
     $('#frist').hidden = ja;
   }
